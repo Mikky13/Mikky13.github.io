@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кейсы — Дима · Python-инженер автоматизации</title>
+  <meta name="description" content="Два рабочих проекта: clipmaker — фабрика вертикальных нарезок, tender-parser — мониторинг тендеров. Схема, цифры и реальные кадры. Код приватный.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07090c">
+  <meta property="og:title" content="Кейсы — Дима · Python-инженер автоматизации">
+  <meta property="og:description" content="clipmaker и tender-parser: схема, реальные кадры и цифры. Код приватный.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../assets/cases/clipmaker/cover-wide.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090c'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='36' font-weight='bold' text-anchor='middle' fill='%23c6ff3d'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case.css">
+  <script src="case.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="case-nav">
+    <a class="case-logo" href="../index.html"><span class="mark">✳</span> dima<span class="dot">.</span>dev</a>
+    <nav aria-label="Навигация">
+      <a href="../index.html#about">обо мне</a>
+      <a href="../index.html#work">проекты</a>
+      <a href="index.html">кейсы</a>
+      <a href="../index.html#contact">контакты</a>
+    </nav>
+    <a class="case-nav-cta" href="https://t.me/Dmitry_progg" target="_blank" rel="noopener">написать</a>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="wrap">
+        <div class="kicker"><span class="dot"></span> кейсы · 2 проекта · код приватный</div>
+        <h1>Кейсы.<br><span class="accent">Без кода.</span></h1>
+        <p class="case-sub">Показываю результат, архитектуру и цифры — но не код.</p>
+        <p class="case-lead">
+          Два проекта, которые я собрал целиком: от задачи до работающей системы.
+          Здесь реальные кадры, схема пайплайна и моя роль. Исходники, конфиги и токены
+          не опубликованы: полный код показываю на созвоне или даю read-only доступ точечно.
+        </p>
+
+        <div class="case-meta">
+          <div><span>проекты</span><b>2 глубоких кейса</b></div>
+          <div><span>роль</span><b>один разработчик</b></div>
+          <div><span>стек</span><b>Python · n8n · Docker</b></div>
+          <div><span>формат</span><b>remote · UTC+7</b></div>
+        </div>
+
+        <div class="case-grid">
+          <a class="case-card" href="clipmaker.html">
+            <div class="cover">
+              <img src="../assets/cases/clipmaker/cover-wide.jpg" alt="Кадры из клипов clipmaker" draggable="false">
+              <span class="watermark">dima.dev · case</span>
+            </div>
+            <div class="body">
+              <h2>clipmaker</h2>
+              <div class="sub">кейс 01 · видео-пайплайн</div>
+              <p>
+                Фабрика вертикальных нарезок: находит хайлайты в Twitch-записях,
+                режет 1080×1920, ставит пословные субтитры и публикует в Shorts/Reels.
+              </p>
+              <div class="foot">
+                <span class="chip">Python</span>
+                <span class="chip">ffmpeg</span>
+                <span class="chip">Whisper</span>
+                <span class="chip">Twitch API</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="case-card" href="tender-parser.html">
+            <div class="cover">
+              <img src="../assets/cases/tender/cover-wide.jpg" alt="Выгрузка тендеров в Excel" draggable="false">
+              <span class="watermark">dima.dev · case</span>
+            </div>
+            <div class="body">
+              <h2>tender-parser</h2>
+              <div class="sub">кейс 02 · data-пайплайн</div>
+              <p>
+                Мониторинг 20 площадок: фильтры по 10 направлениям, дедупликация,
+                проверка сроков и обеспечений. На выходе — рабочий Excel без мусора.
+              </p>
+              <div class="foot">
+                <span class="chip">Python</span>
+                <span class="chip">Playwright</span>
+                <span class="chip">pandas</span>
+                <span class="chip">openpyxl</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="note" style="margin-top:26px">
+          <h3>Почему без кода</h3>
+          <p>
+            Кейс — это доказательство результата, а не склад исходников. В проектах есть
+            токены, клиентские данные и логика, которую не стоит выкладывать в открытый доступ.
+            Поэтому здесь только витрина: схема, цифры, короткие демо и скриншоты.
+          </p>
+          <p class="small">
+            Хочешь проверить код — напиши в Telegram. Созвон на 20 минут, покажу ключевые
+            модули; при необходимости добавлю в приватный репозиторий с ролью Read.
+          </p>
+        </div>
+
+        <div class="cta">
+          <h2>Нужен человек, который <span class="hl">доводит до рабочего</span>, а не рисует мокапы?</h2>
+          <p>Открыт к удалённой работе: AI-автоматизация, n8n, Python-пайплайны, боты и интеграции.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://t.me/Dmitry_progg" target="_blank" rel="noopener">написать в Telegram ↗</a>
+            <a class="btn btn-ghost" href="../resume.pdf" download>резюме · PDF</a>
+            <a class="btn btn-ghost" href="../index.html#work">все проекты</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="case-footer">
+    <span>© 2026 Дима · Python-инженер автоматизации</span>
+    <span>кейсы без исходников · материалы для просмотра</span>
+    <a href="../index.html">на главную ↑</a>
+  </footer>
+</body>
+</html>

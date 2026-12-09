@@ -1,0 +1,350 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tender-parser — кейс · Дима</title>
+  <meta name="description" content="Кейс tender-parser: мониторинг 20 тендерных площадок, фильтры по 10 направлениям, дедупликация и Excel без выдуманных полей.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07090c">
+  <meta property="og:title" content="tender-parser — кейс · Дима">
+  <meta property="og:description" content="Мониторинг 20 тендерных площадок, фильтры по 10 направлениям и Excel без выдуманных полей.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../assets/cases/tender/cover-wide.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090c'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='36' font-weight='bold' text-anchor='middle' fill='%23c6ff3d'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case.css">
+  <script src="case.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="case-nav">
+    <a class="case-logo" href="../index.html"><span class="mark">✳</span> dima<span class="dot">.</span>dev</a>
+    <nav aria-label="Навигация">
+      <a href="../index.html#about">обо мне</a>
+      <a href="../index.html#work">проекты</a>
+      <a href="index.html">кейсы</a>
+      <a href="../index.html#contact">контакты</a>
+    </nav>
+    <a class="case-nav-cta" href="https://t.me/Dmitry_progg" target="_blank" rel="noopener">написать</a>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="wrap">
+        <div class="kicker"><span class="dot"></span> кейс 02 · private code</div>
+        <h1>tender-parser<span class="accent">.</span></h1>
+        <p class="case-sub">20 источников → один рабочий Excel. Без мусора, дублей и выдуманных полей.</p>
+        <p class="case-lead">
+          Мониторинг закупок по 10 направлениям: собирает лоты с ЕИС, ЭТП и агрегаторов,
+          отсекает нерелевантное, проверяет сроки, обеспечения и аванс, складывает
+          в Excel с листами для работы и ручной проверки. Если данных нет — не придумывает,
+          а выносит в отдельный лист.
+        </p>
+
+        <div class="case-meta">
+          <div><span>роль</span><b>один разработчик</b></div>
+          <div><span>период</span><b>2026</b></div>
+          <div><span>стек</span><b>Python · Playwright · pandas · openpyxl</b></div>
+          <div><span>формат</span><b>CLI + планировщик</b></div>
+        </div>
+
+        <figure class="screen media-lock" style="margin-top:34px">
+          <div class="browser-bar"><i></i><i></i><i></i><span>Тендеры.xlsx — Excel</span></div>
+          <picture>
+            <source media="(max-width: 600px)" srcset="../assets/cases/tender/excel-mobile.jpg">
+            <img src="../assets/cases/tender/excel.jpg" alt="Демо-выгрузка тендеров в Excel" draggable="false">
+          </picture>
+          <figcaption>
+            <b>Демо-выгрузка.</b> Реальная структура листов и колонок, данные обезличены.
+            Внизу — фильтр по цене и дедлайну, который применяется до выгрузки.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" id="task">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">01 / задача</span>
+          <div>
+            <h2>20 площадок, 10 направлений, 3–7 дней до дедлайна. Вручную это 2–3 часа в день — и всё равно можно пропустить лот.</h2>
+            <p class="sub">Нужен был мониторинг, который сам собирает, фильтрует и приводит к одному формату. С человеком в конце, а не вместо него.</p>
+          </div>
+        </div>
+
+        <p class="big-text">
+          Главное правило: <span class="hl">не выдумывать данные</span>. Если поля нет
+          в карточке — оно уходит в лист «Не хватает данных», а не заполняется догадкой.
+        </p>
+
+        <div class="grid-4" style="margin-top:26px">
+          <article class="card">
+            <span class="num">01</span>
+            <h3>20 источников</h3>
+            <p>ЕИС, РосТендер, Сбер А, Росэлторг, РТС и ещё 15 агрегаторов и ЭТП в одном прогоне.</p>
+          </article>
+          <article class="card">
+            <span class="num">02</span>
+            <h3>10 направлений</h3>
+            <p>Маркетинг, digital, ИИ, CRM, разработка, обучение и другие категории с ключевыми словами.</p>
+          </article>
+          <article class="card">
+            <span class="num">03</span>
+            <h3>3–7 дней</h3>
+            <p>Только лоты с рабочим дедлайном. Цена — 3–25 млн ₽, конкурентные процедуры.</p>
+          </article>
+          <article class="card">
+            <span class="num">04</span>
+            <h3>Без догадок</h3>
+            <p>Сомнительное не режется молча: помечается «проверить». Отклонённые видны с причиной.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="architecture">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">02 / архитектура</span>
+          <div>
+            <h2>От площадки до Excel — восемь шагов</h2>
+            <p class="sub">Источники, нормализация, фильтры, карточка лота, дедупликация и выгрузка. Плюс отдельный экспорт для AI-разбора.</p>
+          </div>
+        </div>
+
+        <div class="flow">
+          <div class="flow-node"><b>20 площадок</b><span>fetchers</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><b>Нормализация</b><span>единый лот</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><b>10 категорий</b><span>keywords</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node is-key"><b>Фильтры</b><span>цена · срок · тип</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><b>Карточка лота</b><span>enricher</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><b>Дедуп</b><span>seen.json</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node is-key"><b>Excel</b><span>5 листов</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><b>AI-экспорт</b><span>Markdown</span></div>
+        </div>
+
+        <p class="flow-note">
+          Часть площадок отдаёт данные только реальному браузеру. Для них есть human mode:
+          Playwright открывает Chromium, скроллит и вводит запрос в форму — сайт видит обычного пользователя.
+        </p>
+      </div>
+    </section>
+
+    <section class="case-section" id="work">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">03 / что сделал</span>
+          <div>
+            <h2>Собрал не парсер, а рабочий процесс</h2>
+            <p class="sub">Источники, правила, обогащение, Excel и защита от дублей — всё в одном пайплайне.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="num">01</span>
+            <h3>20 источников в одном прогоне</h3>
+            <p>
+              ЕИС (44-ФЗ / 223-ФЗ), РосТендер, Сбер А, Росэлторг, РТС-Тендер и 15 агрегаторов.
+              requests + BeautifulSoup там, где есть HTML; Playwright human mode — где сайт
+              требует реального браузера.
+            </p>
+            <span class="mono">app.py · aggregators.py · human_browser.py</span>
+          </article>
+
+          <article class="card">
+            <span class="num">02</span>
+            <h3>Умная фильтрация</h3>
+            <p>
+              10 категорий с ключевыми словами, стоп-группы: стройка, производство,
+              предзакупочные сборы, нерелевантная наука. Отдельно — маркеры конкурентной
+              процедуры. Спорное не режется, а уходит на проверку.
+            </p>
+            <span class="mono">TenderFilter · classify_exclusion · STOP_GROUPS</span>
+          </article>
+
+          <article class="card">
+            <span class="num">03</span>
+            <h3>Карточка лота без догадок</h3>
+            <p>
+              НМЦК, обеспечение заявки и исполнения, аванс, дедлайн МСК/НСК, внутренний
+              дедлайн, требования к исполнителю, документы. Чего нет — попадает в лист
+              «Не хватает данных» с конкретным списком.
+            </p>
+            <span class="mono">CardEnricher · completeness · ExcelReporter</span>
+          </article>
+
+          <article class="card">
+            <span class="num">04</span>
+            <h3>Excel и дедупликация</h3>
+            <p>
+              Пять листов: «Тендеры», «Не хватает данных», «Карточки», «Уже видели»,
+              «Отклонённые». Автофильтр, freeze panes, оформление. Повторный запуск
+              не дублирует найденное: история в seen.json.
+            </p>
+            <span class="mono">openpyxl · pandas · seen.json · Tenders_for_AI.md</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="view">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">04 / как выглядит</span>
+          <div>
+            <h2>Два листа, которые показывают суть</h2>
+            <p class="sub">Основная выгрузка — для работы. Лист с пропусками — чтобы не было соблазна заполнить поле «примерно».</p>
+          </div>
+        </div>
+
+        <figure class="screen media-lock">
+          <div class="browser-bar"><i></i><i></i><i></i><span>Тендеры.xlsx — лист «Не хватает данных»</span></div>
+          <picture>
+            <source media="(max-width: 600px)" srcset="../assets/cases/tender/missing-mobile.jpg">
+            <img src="../assets/cases/tender/missing.jpg" alt="Лист Excel с недостающими полями" draggable="false">
+          </picture>
+          <figcaption>
+            <b>Лист «Не хватает данных».</b> Вместо выдуманных цифр — список того,
+            что нужно добрать из карточки лота или документов. Красным — чего не хватает.
+          </figcaption>
+        </figure>
+
+        <div class="grid-2" style="margin-top:22px">
+          <article class="card">
+            <span class="num">что внутри</span>
+            <h3>5 листов Excel</h3>
+            <ul class="checklist" style="margin-top:12px">
+              <li><b>Тендеры</b> — полные лоты для работы;</li>
+              <li><b>Не хватает данных</b> — что добрать вручную;</li>
+              <li><b>Карточки</b> — детали, ссылки и документы;</li>
+              <li><b>Уже видели</b> — история прошлых прогонов;</li>
+              <li><b>Отклонённые</b> — что и почему срезал фильтр.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="num">почему</span>
+            <h3>Прозрачность важнее «красоты»</h3>
+            <p>
+              В мониторинге опаснее всего тихо потерять лот или заполнить пустое поле
+              правдоподобной цифрой. Поэтому отклонённые не исчезают, а сомнительные
+              не режутся без следа: у каждого решения есть причина и первоисточник.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="result">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">05 / результат</span>
+          <div>
+            <h2>Что получилось в цифрах</h2>
+            <p class="sub">Один прогон — готовый файл, с которым можно работать, а не сырой дамп ссылок.</p>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><b>20</b><span>источников в одном прогоне</span></div>
+          <div class="metric"><b>10</b><span>направлений с ключевыми словами</span></div>
+          <div class="metric"><b>5</b><span>листов Excel под разные задачи</span></div>
+          <div class="metric"><b>0</b><span>выдуманных полей в выгрузке</span></div>
+        </div>
+
+        <div class="prose" style="margin-top:26px">
+          <p>
+            Система собирает новые лоты, отсекает то, что не подходит по цене, сроку,
+            типу процедуры или предмету, и складывает остальное в Excel. Повторный запуск
+            не дублирует уже виденное: <strong>seen.json</strong> хранит историю, а лист
+            «Уже видели» показывает, когда лот встретился впервые.
+          </p>
+          <p>
+            Отдельный экспорт <strong>Tenders_for_AI.md</strong> отдаёт подборку в Markdown —
+            удобно прогнать через LLM и получить краткое резюме по пачке лотов, не открывая
+            каждый вручную.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="limits">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">06 / границы</span>
+          <div>
+            <h2>Что показываю, а что остаётся за кадром</h2>
+            <p class="sub">Структуру и логику — покажу. Исходники, доступы и клиентские данные — нет.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="num">можно</span>
+            <h3>На созвоне или по запросу</h3>
+            <ul class="checklist" style="margin-top:12px">
+              <li>схему источников и фильтров;</li>
+              <li>ключевые модули: fetchers, filter, enricher, ExcelReporter;</li>
+              <li>демо-прогон на тестовых запросах;</li>
+              <li>read-only доступ к приватному репозиторию на время ревью.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="num">не публикую</span>
+            <h3>Что остаётся приватным</h3>
+            <ul class="checklist" style="margin-top:12px">
+              <li>исходный код и правила фильтрации;</li>
+              <li>прокси, сессии и обходы антибота;</li>
+              <li>реальные выгрузки и клиентские данные;</li>
+              <li>ключи и внутренние договорённости.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="note">
+          <h3>Как проверить, что это работает</h3>
+          <p>
+            На созвоне запускаю прогон по 2–3 источникам и показываю полный путь:
+            сбор, фильтрацию, карточку, Excel. Можно смотреть экран и задавать вопросы
+            по любому правилу. Если нужен доступ к коду — добавлю в приватный репозиторий
+            с ролью Read и уберу после ревью.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="contact" style="border-bottom:1px solid var(--line)">
+      <div class="wrap">
+        <div class="cta">
+          <h2>Нужен мониторинг, который <span class="hl">не теряет лоты</span> и не врёт в цифрах?</h2>
+          <p>Напиши в Telegram. Покажу пайплайн, фильтры и выгрузку на демо-данных — без доступа к продакшену.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://t.me/Dmitry_progg?text=Привет!%20Смотрел%20кейс%20tender-parser%20на%20сайте.%20Можно%20посмотреть%20пайплайн%20на%20созвоне%3F" target="_blank" rel="noopener">написать в Telegram ↗</a>
+            <a class="btn btn-ghost" href="../resume.pdf" download>резюме · PDF</a>
+            <a class="btn btn-ghost" href="tender-parser-case.pdf" download>кейс · PDF</a>
+            <a class="btn btn-ghost" href="index.html">все кейсы</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="case-footer">
+    <span>© 2026 Дима · Python-инженер автоматизации</span>
+    <span>tender-parser · витрина без исходников · материалы для просмотра</span>
+    <a href="index.html">все кейсы ↑</a>
+  </footer>
+</body>
+</html>

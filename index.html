@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дима — Python-инженер автоматизации</title>
+  <meta name="description" content="Python-инженер автоматизации: пайплайны, боты, n8n, Docker, API. Собираю рабочие системы, а не демки.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07090c">
+  <script>document.documentElement.classList.add("js");</script>
+  <meta property="og:title" content="Дима — Python-инженер автоматизации">
+  <meta property="og:description" content="Пайплайны, боты, n8n, Docker, API. Собираю рабочие системы, а не демки.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/cases/clipmaker/cover-wide.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090c'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='36' font-weight='bold' text-anchor='middle' fill='%23c6ff3d'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="На главную">
+      <span class="logo-mark" aria-hidden="true">✳</span>
+      <span>dima<span class="logo-dot">.</span>dev</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#about">обо мне</a>
+      <a href="#work">проекты</a>
+      <a href="cases/index.html">кейсы</a>
+      <a href="#skills">скиллы</a>
+      <a href="#contact">контакты</a>
+    </nav>
+    <a class="btn btn-small btn-primary" href="#contact">написать</a>
+  </header>
+
+  <main id="top">
+
+    <section class="hero section-pad">
+      <div class="hero-copy">
+        <div class="status-pill reveal">
+          <span class="pulse" aria-hidden="true"></span>
+          открыт к работе · remote
+        </div>
+
+        <h1 class="reveal" style="--d:.05s">
+          Привет, я <span class="grad">Дима</span>.<br>
+          Собираю пайплайны, ботов и штуки, которые работают.
+        </h1>
+
+        <p class="lead reveal" style="--d:.1s">
+          Python-инженер автоматизации: AI, n8n, Docker, API. Люблю, когда из хаоса
+          получается система, которая экономит людям часы. И кофе.
+        </p>
+
+        <div class="hero-actions reveal" style="--d:.15s">
+          <a class="btn btn-primary" href="#work">смотреть проекты <span class="btn-arrow" aria-hidden="true">↘</span></a>
+          <a class="btn btn-ghost" href="#contact">написать</a>
+        </div>
+
+        <ul class="hero-stats reveal" style="--d:.2s">
+          <li><b>6</b><span>проектов в GitHub</span></li>
+          <li><b>Python</b><span>основной язык</span></li>
+          <li><b>UTC+7</b><span>Азия · remote</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual reveal" style="--d:.12s">
+        <div class="photo-wrap">
+          <div class="photo-card">
+            <div class="photo-fallback" aria-hidden="true">
+              <span>тут будет<br>твоё фото</span>
+            </div>
+            <img src="assets/photo.jpg" alt="Дима" onerror="this.dataset.broken='true'" decoding="async">
+            <span class="sticker sticker-a">open to work</span>
+            <span class="sticker sticker-b">Python</span>
+            <span class="sticker sticker-c">n8n</span>
+            <span class="sticker sticker-d">Docker</span>
+          </div>
+          <span class="spark spark-1" aria-hidden="true">✳</span>
+          <span class="spark spark-2" aria-hidden="true">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Python</span><span>n8n</span><span>Docker</span><span>LLM</span><span>ffmpeg</span><span>Whisper</span><span>API</span><span>Postgres</span><span>Linux</span><span>Playwright</span>
+        <span>Python</span><span>n8n</span><span>Docker</span><span>LLM</span><span>ffmpeg</span><span>Whisper</span><span>API</span><span>Postgres</span><span>Linux</span><span>Playwright</span>
+      </div>
+    </div>
+
+    <section id="about" class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow">01 / обо мне</span>
+        <h2>Не резюме, а по делу</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-lead reveal">
+          <p class="big-text">
+            Я не пишу «ответственный и стрессоустойчивый». Я беру задачу, собираю
+            рабочий прототип и довожу до состояния, когда им реально пользуются.
+          </p>
+          <p class="muted">
+            Мне интересен стык кода, автоматизации и инфраструктуры: чтобы бот не просто
+            отвечал, а писал в базу; чтобы пайплайн не падал на третьем часу; чтобы деплой
+            был скучным и предсказуемым.
+          </p>
+
+          <div class="terminal" role="img" aria-label="Терминал: whoami, стек, статус">
+            <div class="terminal-bar">
+              <span></span><span></span><span></span>
+              <em>zsh — dima</em>
+            </div>
+            <pre><code><span class="t-prompt">$</span> whoami
+dima — automation engineer
+
+<span class="t-prompt">$</span> cat stack.txt
+python · n8n · docker · llm · api
+
+<span class="t-prompt">$</span> status
+<span class="t-ok">● open to work</span> — remote, UTC+7</code></pre>
+          </div>
+        </div>
+
+        <div class="about-cards">
+          <article class="info-card reveal" style="--d:.05s">
+            <span class="info-num">01</span>
+            <h3>Что делаю</h3>
+            <p>Автоматизирую рутину: пайплайны, боты, парсеры, интеграции и self-hosted сервисы.</p>
+          </article>
+          <article class="info-card reveal" style="--d:.1s">
+            <span class="info-num">02</span>
+            <h3>Как работаю</h3>
+            <p>Сначала понять задачу, потом собрать минимальное рабочее, потом довести до прода и поддерживать.</p>
+          </article>
+          <article class="info-card reveal" style="--d:.15s">
+            <span class="info-num">03</span>
+            <h3>Что ищу</h3>
+            <p>Удалённую команду, где ценят результат и не требуют играть в офисный театр.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow">02 / проекты</span>
+        <h2>Штуки, которые работают</h2>
+        <div class="section-notes">
+          <span class="section-note">без «концептов» и мокапов</span>
+          <a class="section-note section-note-link" href="cases/index.html">кейсы без исходников →</a>
+        </div>
+      </div>
+
+      <div class="projects">
+
+        <article class="project project-featured reveal">
+          <div class="project-head">
+            <span class="project-index">01</span>
+            <span class="project-badge">flagship</span>
+          </div>
+
+          <div class="project-body">
+            <div class="project-main">
+              <h3>clipmaker</h3>
+              <p class="project-sub">Фабрика вертикальных нарезок со стримов</p>
+              <p>
+                Находит хайлайты в Twitch-записях по активности чата, режет клипы
+                1080×1920, ставит пословные субтитры, проверяет кадр и публикует
+                в YouTube Shorts и Instagram Reels. Всё локально, без платных API.
+              </p>
+              <ul class="project-points">
+                <li>HLS-загрузка окнами, Twitch GraphQL, пики по чату</li>
+                <li>faster-whisper на CPU, ffmpeg-рендер 60 fps, веб-панель отбора</li>
+                <li>OAuth, очередь публикаций, SQLite, планировщик</li>
+              </ul>
+
+              <div class="pipeline" aria-label="Пайплайн проекта">
+                <span>VOD</span><i>→</i><span>чат</span><i>→</i><span>Whisper</span><i>→</i><span>рендер</span><i>→</i><span>публикация</span>
+              </div>
+
+              <div class="tags">
+                <span>Python</span><span>ffmpeg</span><span>Whisper</span><span>Twitch API</span><span>SQLite</span><span>HTML/JS</span>
+              </div>
+
+              <a class="project-link" href="cases/clipmaker.html">смотреть кейс <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <div class="project-side">
+              <div class="metric"><b>1080×1920</b><span>60 fps</span></div>
+              <div class="metric"><b>70–90</b><span>кандидатов с 6-часового VOD</span></div>
+              <div class="metric"><b>0 ₽</b><span>на платные API</span></div>
+              <span class="project-note">private code · витрина без исходников</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-head">
+            <span class="project-index">02</span>
+            <span class="project-badge project-badge-muted">private</span>
+          </div>
+          <h3>tender-parser</h3>
+          <p class="project-sub">Мониторинг тендеров под ключ</p>
+          <p>
+            Парсер тендеров по 10 категориям: фильтры по цене, срокам и ключевым словам,
+            Playwright для сайтов без нормального HTML, выгрузка в Excel с оформлением.
+          </p>
+          <div class="tags"><span>Python</span><span>Playwright</span><span>pandas</span><span>openpyxl</span></div>
+          <a class="project-link" href="cases/tender-parser.html">смотреть кейс <span aria-hidden="true">↗</span></a>
+          <span class="project-note">private code · витрина без исходников</span>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-head">
+            <span class="project-index">03</span>
+            <span class="project-badge project-badge-muted">public</span>
+          </div>
+          <h3>n8n-railway</h3>
+          <p class="project-sub">Self-hosted n8n без vendor lock-in</p>
+          <p>
+            Dockerfile и docker-compose для n8n + Postgres: поднимается на Railway
+            или своём VPS, с basic auth и отдельной базой. Автоматизации живут у тебя,
+            а не в чужом облаке.
+          </p>
+          <div class="tags"><span>Docker</span><span>n8n</span><span>Postgres</span><span>Railway</span></div>
+          <a class="project-link" href="https://github.com/Mikky13/n8n-railway" target="_blank" rel="noopener">github <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-head">
+            <span class="project-index">04</span>
+            <span class="project-badge project-badge-muted">public</span>
+          </div>
+          <h3>magic-portal-caretaker</h3>
+          <p class="project-sub">Браузерный пульт хранителя порталов</p>
+          <p>
+            Игра-мониторинг на чистом JS: таблица разломов, формула риска, действия
+            хранителя, журнал событий и звук. Без сервера и фреймворков — просто
+            открой и играй.
+          </p>
+          <div class="tags"><span>JavaScript</span><span>HTML/CSS</span><span>game logic</span></div>
+          <a class="project-link" href="https://github.com/Mikky13/magic-portal-caretaker" target="_blank" rel="noopener">github <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-head">
+            <span class="project-index">05</span>
+            <span class="project-badge project-badge-muted">private</span>
+          </div>
+          <h3>Rewiev_Bot</h3>
+          <p class="project-sub">Telegram-бот отзывов с Google Sheets</p>
+          <p>
+            Бот на aiogram: FSM-сценарии, категории и города, просмотр и добавление
+            отзывов. Данные — в Google Sheets, без отдельной админки.
+          </p>
+          <div class="tags"><span>Python</span><span>aiogram</span><span>Google Sheets</span><span>FSM</span></div>
+          <span class="project-note">private · код по запросу</span>
+        </article>
+
+      </div>
+
+      <p class="more-note reveal">
+        фокус — автоматизация и инфраструктура. Ещё проекты и эксперименты:
+        <a href="https://github.com/Mikky13" target="_blank" rel="noopener">github.com/Mikky13</a>.
+      </p>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow">03 / скиллы</span>
+        <h2>Чем могу быть полезен</h2>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-card reveal">
+          <div class="skill-icon" aria-hidden="true">⚙</div>
+          <h3>Автоматизация</h3>
+          <p>Пайплайны, парсеры, боты и интеграции. От «надо вручную» до «оно само».</p>
+          <ul class="chips">
+            <li>Python</li><li>n8n</li><li>Playwright</li><li>BeautifulSoup</li><li>pandas</li><li>SQLite</li><li>aiogram</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal" style="--d:.05s">
+          <div class="skill-icon" aria-hidden="true">✦</div>
+          <h3>AI & LLM</h3>
+          <p>Подключаю модели туда, где они реально экономят время, а не для галочки.</p>
+          <ul class="chips">
+            <li>LLM API</li><li>Whisper</li><li>промпты</li><li>Claude Code</li><li>Cursor</li><li>AI-ассистенты</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal" style="--d:.1s">
+          <div class="skill-icon" aria-hidden="true">▣</div>
+          <h3>DevOps</h3>
+          <p>Чтобы всё не падало: контейнеры, база, деплой, логи, бэкапы.</p>
+          <ul class="chips">
+            <li>Docker</li><li>docker-compose</li><li>Linux</li><li>VPS</li><li>Postgres</li><li>Railway</li><li>мониторинг</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal" style="--d:.15s">
+          <div class="skill-icon" aria-hidden="true">↯</div>
+          <h3>API & данные</h3>
+          <p>Связываю сервисы между собой и вытаскиваю данные оттуда, где их «нет».</p>
+          <ul class="chips">
+            <li>REST</li><li>webhooks</li><li>OAuth</li><li>Google Sheets API</li><li>YouTube API</li><li>Instagram Graph</li><li>Twitch GraphQL</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section now-section">
+      <div class="now-card reveal">
+        <div class="now-copy">
+          <span class="eyebrow eyebrow-dark">сейчас</span>
+          <h2>Ищу удалённую команду, где можно делать полезное и не играть в офис.</h2>
+          <p>Полный день, remote, UTC+7 — с пересечением по МСК. Открыт к AI-автоматизации, DevOps и Python-пайплайнам.</p>
+          <a class="btn btn-dark" href="#contact">написать <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <ul class="now-list">
+          <li><span>01</span> AI-автоматизация и n8n</li>
+          <li><span>02</span> DevOps / поддержка / инфраструктура</li>
+          <li><span>03</span> Python-пайплайны и интеграции</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="contact-inner reveal">
+        <span class="eyebrow">04 / контакты</span>
+        <h2>Есть задача?<br><span class="grad">Давай сделаем.</span></h2>
+        <p>Пиши в Telegram или на почту. Отвечаю быстро, говорю по-человечески.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://t.me/Dmitry_progg" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Mikky13" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="resume.pdf" download>резюме · PDF</a>
+          <button class="btn btn-ghost copy-email" type="button" data-email="d.garifulin30120@gmail.com">скопировать email</button>
+        </div>
+        <a class="contact-mail" href="mailto:d.garifulin30120@gmail.com">d.garifulin30120@gmail.com</a>
+        <p class="contact-hint" id="copyHint" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year">2026</span> Дима</span>
+    <span>сделано на вайбе, кофе и трёх вкладках с ошибками</span>
+    <a href="#top">наверх ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

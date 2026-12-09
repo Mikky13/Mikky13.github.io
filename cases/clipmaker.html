@@ -1,0 +1,377 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>clipmaker — кейс · Дима</title>
+  <meta name="description" content="Кейс clipmaker: автоматический конвейер вертикальных нарезок со стримов. VOD → хайлайты → Whisper → рендер 1080×1920 → публикация. Схема, цифры и демо.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07090c">
+  <meta property="og:title" content="clipmaker — кейс · Дима">
+  <meta property="og:description" content="Фабрика вертикальных нарезок: VOD → хайлайты → Whisper → рендер 1080×1920 → публикация.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../assets/cases/clipmaker/cover-wide.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090c'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='36' font-weight='bold' text-anchor='middle' fill='%23c6ff3d'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case.css">
+  <script src="case.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="case-nav">
+    <a class="case-logo" href="../index.html"><span class="mark">✳</span> dima<span class="dot">.</span>dev</a>
+    <nav aria-label="Навигация">
+      <a href="../index.html#about">обо мне</a>
+      <a href="../index.html#work">проекты</a>
+      <a href="index.html">кейсы</a>
+      <a href="../index.html#contact">контакты</a>
+    </nav>
+    <a class="case-nav-cta" href="https://t.me/Dmitry_progg" target="_blank" rel="noopener">написать</a>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="wrap">
+        <div class="kicker"><span class="dot"></span> кейс 01 · private code</div>
+        <h1>clipmaker<span class="accent">.</span></h1>
+        <p class="case-sub">Фабрика вертикальных нарезок: от шестичасового VOD до готовых Shorts.</p>
+        <p class="case-lead">
+          Автоматический конвейер для Twitch-стримов: находит хайлайты по активности чата,
+          проверяет, что стример в кадре, распознаёт речь, собирает пословные субтитры,
+          рендерит 1080×1920 при 60 fps и публикует по расписанию. Локально, на CPU,
+          без платных API.
+        </p>
+
+        <div class="case-meta">
+          <div><span>роль</span><b>один разработчик</b></div>
+          <div><span>период</span><b>2025–2026</b></div>
+          <div><span>стек</span><b>Python · ffmpeg · Whisper · SQLite</b></div>
+          <div><span>запуск</span><b>локально · Windows · CPU</b></div>
+        </div>
+
+        <div class="hero-strip">
+          <figure class="media-lock">
+            <img src="../assets/cases/clipmaker/poster-buster.jpg" alt="Клип: стример, игра и субтитры" draggable="false">
+            <span class="watermark">demo</span>
+            <figcaption>вебка + игра + слово в кадре</figcaption>
+          </figure>
+          <figure class="media-lock">
+            <img src="../assets/cases/clipmaker/poster-t2x2.jpg" alt="Клип в рамке с акцентным словом" draggable="false">
+            <span class="watermark">demo</span>
+            <figcaption>рамка и акцентный текст</figcaption>
+          </figure>
+          <figure class="media-lock">
+            <img src="../assets/cases/clipmaker/poster-meme.jpg" alt="Вертикальный мем-клип" draggable="false">
+            <span class="watermark">demo</span>
+            <figcaption>мем-формат</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="task">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">01 / задача</span>
+          <div>
+            <h2>Стрим — это 4–6 часов записи. Хорошие моменты теряются, а ручная нарезка съедает вечер.</h2>
+            <p class="sub">Нужен был конвейер, который сам проходит путь от VOD до готового вертикального клипа, но оставляет человеку последнее слово.</p>
+          </div>
+        </div>
+
+        <p class="big-text">
+          Собрать систему, где <span class="hl">из хаоса длинной записи</span> получается
+          очередь коротких роликов: с субтитрами, проверенным кадром и понятным статусом публикации.
+        </p>
+
+        <div class="grid-4" style="margin-top:26px">
+          <article class="card">
+            <span class="num">01</span>
+            <h3>Только CPU</h3>
+            <p>Никакого GPU и облака. Whisper работает в int8, рендер — на ffmpeg. Обычный Windows-ПК.</p>
+          </article>
+          <article class="card">
+            <span class="num">02</span>
+            <h3>Без платных API</h3>
+            <p>Из сети — только Twitch и заливка в соцсети. Распознавание, субтитры и рендер локальные.</p>
+          </article>
+          <article class="card">
+            <span class="num">03</span>
+            <h3>Безопасный кадр</h3>
+            <p>Проверка лица в кадре, маскировка мата, оценка риска по кадрам. Ничего не уходит само.</p>
+          </article>
+          <article class="card">
+            <span class="num">04</span>
+            <h3>Ручной контроль</h3>
+            <p>Панель отбора: посмотреть, отметить, обрезать. Публикация — только после подтверждения.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="architecture">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">02 / архитектура</span>
+          <div>
+            <h2>Один пайплайн, 10 шагов, 12+ модулей</h2>
+            <p class="sub">Каждый шаг можно запускать отдельно, а весь цикл — одной командой <code>daily</code>. Ниже — реальные модули, не концепт.</p>
+          </div>
+        </div>
+
+        <span class="chip">этап 1 · анализ</span>
+        <div class="flow" style="margin-top:10px">
+          <div class="flow-node"><b>VOD Twitch</b><span>fetch.py</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><b>Карта чата</b><span>chat.py</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><b>Кандидаты</b><span>все пики</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><b>Лицо в кадре</b><span>presence.py · YuNet</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node is-key"><b>Транскрипт</b><span>transcribe.py</span></div>
+        </div>
+
+        <span class="chip" style="margin-top:12px">этап 2 · производство</span>
+        <div class="flow" style="margin-top:10px">
+          <div class="flow-node"><b>Субтитры</b><span>subs.py · ASS</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node is-key"><b>Рендер</b><span>render.py · 60 fps</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><b>Приёмка</b><span>verify.py</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><b>Отбор</b><span>review.py</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><b>Публикация</b><span>publish*.py</span></div>
+        </div>
+
+        <p class="flow-note">
+          Параллельно: <code>safety.py</code> считает риск по кадрам, <code>censor.py</code> маскирует мат,
+          <code>telegram.py</code> отправляет ролик на просмотр с телефона, <code>dedup.py</code> не даёт
+          выпустить один и тот же момент дважды.
+        </p>
+      </div>
+    </section>
+
+    <section class="case-section" id="work">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">03 / что сделал</span>
+          <div>
+            <h2>Не «написал скрипт», а собрал систему целиком</h2>
+            <p class="sub">Архитектура, код, обработка ошибок, панель, публикация и поддержка — на мне.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="num">01</span>
+            <h3>Загрузка и поиск моментов</h3>
+            <p>
+              HLS-загрузка окнами 1080p60, Twitch GraphQL, карта активности чата
+              по 5-секундным окнам. Все пики без искусственного лимита, сортировка
+              по заполнению речи и длине.
+            </p>
+            <span class="mono">fetch.py · chat.py · batch.py</span>
+          </article>
+
+          <article class="card">
+            <span class="num">02</span>
+            <h3>Речь и субтитры</h3>
+            <p>
+              faster-whisper на CPU в int8, пословные таймкоды, ASS-субтитры
+              по одному слову. Словарь hotwords, акцентные слова, маскировка мата
+              и ручная правка распознавания.
+            </p>
+            <span class="mono">transcribe.py · subs.py · censor.py</span>
+          </article>
+
+          <article class="card">
+            <span class="num">03</span>
+            <h3>Рендер вертикали</h3>
+            <p>
+              1080×1920 при 60 fps: вебка сверху, игра снизу, плавный переход,
+              звук и бип. YuNet проверяет, что стример реально в кадре, а не пустое
+              кресло. Раскладка настраивается под каждого стримера.
+            </p>
+            <span class="mono">render.py · presence.py · settings.py</span>
+          </article>
+
+          <article class="card">
+            <span class="num">04</span>
+            <h3>Приёмка и публикация</h3>
+            <p>
+              Проверка разрешения, громкости, тишины и чёрных кадров. Оценка риска
+              по кадрам. Панель отбора, OAuth, очередь и слоты для YouTube Shorts
+              и Instagram Reels, отправка в Telegram.
+            </p>
+            <span class="mono">verify.py · safety.py · review.py · publish.py</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="view">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">04 / как выглядит</span>
+          <div>
+            <h2>Реальные кадры из пайплайна</h2>
+            <p class="sub">Короткие демо-фрагменты без звука. Нажми play — это не рендер-мокап, а готовые клипы.</p>
+          </div>
+        </div>
+
+        <div class="shots screen-only">
+          <figure class="shot media-lock">
+            <span class="badge">7 сек · demo</span>
+            <video src="../assets/cases/clipmaker/preview-buster.mp4" poster="../assets/cases/clipmaker/poster-buster.jpg" controls muted loop playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+            <figcaption><b>Вебка + игра + слово</b>Стример сверху, игра снизу, субтитры по одному слову.</figcaption>
+          </figure>
+
+          <figure class="shot media-lock">
+            <span class="badge">7 сек · demo</span>
+            <video src="../assets/cases/clipmaker/preview-t2x2.mp4" poster="../assets/cases/clipmaker/poster-t2x2.jpg" controls muted loop playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+            <figcaption><b>Рамка и акцент</b>Шаблон с рамкой и акцентным словом под интерфейс Shorts.</figcaption>
+          </figure>
+
+          <figure class="shot media-lock">
+            <span class="badge">7 сек · demo</span>
+            <video src="../assets/cases/clipmaker/preview-bratishkinoff.mp4" poster="../assets/cases/clipmaker/poster-bratishkinoff.jpg" controls muted loop playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+            <figcaption><b>Другая раскладка</b>Пайплайн подстраивается под вебку и игру конкретного стримера.</figcaption>
+          </figure>
+
+          <figure class="shot media-lock">
+            <span class="badge">7 сек · demo</span>
+            <video src="../assets/cases/clipmaker/preview-meme.mp4" poster="../assets/cases/clipmaker/poster-meme.jpg" controls muted loop playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+            <figcaption><b>Мем-формат</b>Отдельная ветка для коротких вертикальных мемов.</figcaption>
+          </figure>
+        </div>
+
+        <div class="shots print-only">
+          <figure class="shot"><img class="thumb" src="../assets/cases/clipmaker/poster-buster.jpg" alt=""><figcaption><b>Вебка + игра + слово</b>Стример сверху, игра снизу, субтитры по одному слову.</figcaption></figure>
+          <figure class="shot"><img class="thumb" src="../assets/cases/clipmaker/poster-t2x2.jpg" alt=""><figcaption><b>Рамка и акцент</b>Шаблон с рамкой и акцентным словом.</figcaption></figure>
+          <figure class="shot"><img class="thumb" src="../assets/cases/clipmaker/poster-bratishkinoff.jpg" alt=""><figcaption><b>Другая раскладка</b>Под вебку и игру конкретного стримера.</figcaption></figure>
+          <figure class="shot"><img class="thumb" src="../assets/cases/clipmaker/poster-meme.jpg" alt=""><figcaption><b>Мем-формат</b>Короткие вертикальные мемы.</figcaption></figure>
+        </div>
+
+        <p class="media-note">
+          Демо сжаты до 540×960 и 7 секунд, звук убран. Это витрина, а не исходные файлы:
+          полные рендеры и код не публикуются.
+        </p>
+
+        <figure class="screen screen-narrow media-lock" style="margin-top:30px">
+          <div class="browser-bar"><i></i><i></i><i></i><span>localhost:8000/review</span></div>
+          <img src="../assets/cases/clipmaker/panel.jpg" alt="Панель отбора роликов с карточками клипов" draggable="false">
+          <span class="watermark">demo · dima.dev</span>
+          <figcaption>
+            <b>Панель отбора.</b> Реальные ролики, длина, заполнение речи и текст для субтитров.
+            Пока не подтвердишь номера — в публикацию ничего не уходит. Мат в субтитрах замаскирован.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" id="result">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">05 / результат</span>
+          <div>
+            <h2>Что получилось в цифрах</h2>
+            <p class="sub">Не «работает на моей машине», а закрывает полный цикл: от записи до публикации.</p>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><b>70–90</b><span>кандидатов с 6-часового VOD</span></div>
+          <div class="metric"><b>1080×1920</b><span>вертикаль · 60 fps</span></div>
+          <div class="metric"><b>0 ₽</b><span>на платные API и облако</span></div>
+          <div class="metric"><b>12</b><span>профилей стримеров и форматов</span></div>
+        </div>
+
+        <div class="prose" style="margin-top:26px">
+          <p>
+            Один ночной прогон скачивает свежий VOD, находит моменты, проверяет кадр,
+            распознаёт речь и складывает готовые ролики в панель. Дальше — ручной отбор:
+            отметить номера, при необходимости обрезать, отправить в очередь.
+          </p>
+          <p>
+            Всё работает локально: <strong>faster-whisper на CPU</strong>, ffmpeg с libass,
+            SQLite для состояния и очереди. Нет счетов за облако и зависимости от чужого API —
+            только Twitch на входе и соцсети на выходе.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="limits">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">06 / границы</span>
+          <div>
+            <h2>Что показываю, а что остаётся за кадром</h2>
+            <p class="sub">Кейс — это витрина. Исходники и секреты не лежат в открытом доступе.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="num">можно</span>
+            <h3>На созвоне или по запросу</h3>
+            <ul class="checklist" style="margin-top:12px">
+              <li>архитектуру и схему пайплайна;</li>
+              <li>ключевые модули: fetch, chat, render, review;</li>
+              <li>панель отбора и полный цикл на демо-данных;</li>
+              <li>read-only доступ к приватному репозиторию на время ревью.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="num">не публикую</span>
+            <h3>Что остаётся приватным</h3>
+            <ul class="checklist" style="margin-top:12px">
+              <li>исходный код и конфиги раскладок;</li>
+              <li>токены OAuth, ключи API и <code>.env</code>;</li>
+              <li>полные VOD и исходные файлы стримеров;</li>
+              <li>клиентские данные и внутренние договорённости.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="note">
+          <h3>Как проверить, что это не мокап</h3>
+          <p>
+            На созвоне запускаю пайплайн на коротком фрагменте: загрузка, транскрипт,
+            рендер, панель. Можно смотреть экран и задавать вопросы по любому модулю.
+            Если нужен доступ к коду — добавлю в приватный репозиторий с ролью Read
+            и уберу после ревью.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="contact" style="border-bottom:1px solid var(--line)">
+      <div class="wrap">
+        <div class="cta">
+          <h2>Хочешь посмотреть <span class="hl">код и пайплайн</span> вживую?</h2>
+          <p>Напиши в Telegram. Созвонимся на 20 минут: покажу архитектуру, ключевые модули и запуск на демо-фрагменте.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://t.me/Dmitry_progg?text=Привет!%20Смотрел%20кейс%20clipmaker%20на%20сайте.%20Можно%20посмотреть%20код%20на%20созвоне%3F" target="_blank" rel="noopener">написать в Telegram ↗</a>
+            <a class="btn btn-ghost" href="../resume.pdf" download>резюме · PDF</a>
+            <a class="btn btn-ghost" href="clipmaker-case.pdf" download>кейс · PDF</a>
+            <a class="btn btn-ghost" href="index.html">все кейсы</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="case-footer">
+    <span>© 2026 Дима · Python-инженер автоматизации</span>
+    <span>clipmaker · витрина без исходников · материалы для просмотра</span>
+    <a href="index.html">все кейсы ↑</a>
+  </footer>
+</body>
+</html>
