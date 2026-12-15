@@ -1,12 +1,13 @@
-# dima.dev — сайт, резюме и кейсы
+# dima.dev — портфолио проектов
 
 Портфолио Димы (Дмитрий Гарифулин) — **Python-инженера автоматизации**.
-Собираю пайплайны, ботов, парсеры и интеграции: Python, n8n, LLM API, Docker, Linux.
-Открыт к удалённой работе: UTC+7, есть пересечение с МСК.
+Здесь только проекты, кейсы, видео и результаты. **Резюме — отдельный документ**,
+отправляю по запросу в Telegram.
 
-- **Живой сайт:** https://mikky13.github.io/
+- **Портфолио:** https://mikky13.github.io/
 - **Кейсы:** https://mikky13.github.io/cases/
-- **Резюме PDF:** https://mikky13.github.io/resume.pdf
+- **Видео и результаты:** https://mikky13.github.io/#videos
+- **YouTube:** https://www.youtube.com/@narez-z7s
 
 > Код проектов здесь не публикуется. В кейсах — схема, цифры и короткие демо.
 > Полный код показываю на созвоне или даю read-only доступ к приватному репозиторию.
@@ -15,26 +16,39 @@
 
 | Что | Где | Внутри |
 |---|---|---|
-| Главная | [`index.html`](index.html) | обо мне, проекты, скиллы, контакты |
+| Главная | [`index.html`](index.html) | обо мне, проекты, кейсы, видео и результаты, контакты |
+| Видео и результаты | [`index.html#videos`](index.html#videos) | 4 опубликованных ролика, просмотры, лайки, ссылка на канал |
 | Витрина кейсов | [`cases/index.html`](cases/index.html) | два проекта: clipmaker и tender-parser |
 | clipmaker | [`cases/clipmaker.html`](cases/clipmaker.html) | видео-пайплайн: VOD → хайлайты → Whisper → рендер 1080×1920 → публикация |
 | tender-parser | [`cases/tender-parser.html`](cases/tender-parser.html) | 20 источников → фильтры → Excel без мусора и дублей |
-| PDF-кейсы | [`cases/clipmaker-case.pdf`](cases/clipmaker-case.pdf), [`cases/tender-parser-case.pdf`](cases/tender-parser-case.pdf) | подробные версии для отправки работодателю |
+| PDF-кейсы | [`cases/clipmaker-case.pdf`](cases/clipmaker-case.pdf), [`cases/tender-parser-case.pdf`](cases/tender-parser-case.pdf) | подробные версии кейсов |
 | Демо и скриншоты | [`assets/cases/`](assets/cases/) | постеры, короткие видео без звука, панель отбора и Excel |
-| Резюме | [`resume.pdf`](resume.pdf) | одна страница, PDF |
+| Превью видео | [`assets/videos/`](assets/videos/) | обложки роликов для раздела «Видео» |
 
 ## Обо мне
 
 Python-инженер автоматизации. Делаю внутренние инструменты и конвейеры:
-видео-пайплайны, парсеры, Telegram-боты, интеграции, self-hosted n8n.
+видео-пайплайны, парсеры, Telegram-ботов, интеграции, self-hosted n8n.
 Разворачиваю сервисы в Docker на VPS, настраиваю базу, логи, бэкапы и мониторинг.
 Не боюсь чужих API и грязных данных; довожу до состояния, когда этим реально пользуются.
 
 **Стек:** Python, n8n, LLM API, Docker, Linux, Playwright, PostgreSQL/SQLite, REST/webhooks.
-**Формат:** удалённо, полный день, UTC+7.
-**Оплата:** готов обсуждать USDT / EasyStaff / Solar Staff / иностранное юрлицо.
 
-## Проекты в кейсах
+## Видео и результаты
+
+Публикации выходят через `clipmaker` на YouTube-канале **Narez**.
+Данные на 14.12.2026:
+
+- **63 клипа** опубликовано через пайплайн;
+- **51 ролик** в выборке;
+- **47 052 просмотра**;
+- **334 лайка** (ER 0,71%);
+- **923 просмотра** в среднем на ролик;
+- **7 505 просмотров** у лучшего ролика.
+
+Смотреть: https://www.youtube.com/@narez-z7s
+
+## Проекты
 
 ### clipmaker — фабрика вертикальных нарезок
 
@@ -72,8 +86,7 @@ Python-инженер автоматизации. Делаю внутренни�
 
 ```
 .
-├── index.html                 главная
-├── resume.pdf                 резюме, одна страница
+├── index.html                 портфолио: проекты, видео, результаты
 ├── styles.css
 ├── script.js
 ├── cases/
@@ -87,14 +100,21 @@ Python-инженер автоматизации. Делаю внутренни�
 └── assets/
     ├── photo.jpg
     ├── photo-alt.jpg
+    ├── videos/                обложки YouTube-роликов
     └── cases/                 постеры, демо, скриншоты
 ```
 
 Сайт статический: без сборки и фреймворков, открывается как обычный `index.html`.
 Страницы закрыты от индексации (`noindex`), чтобы не попадать в поиск.
 
+## Резюме
+
+Резюме не хранится в этом репозитории — это отдельный документ. Отправляю по запросу
+в Telegram [@Dmitry_progg](https://t.me/Dmitry_progg).
+
 ## Контакты
 
 - **Telegram:** [@Dmitry_progg](https://t.me/Dmitry_progg)
 - **Email:** d.garifulin30120@gmail.com
 - **GitHub:** [Mikky13](https://github.com/Mikky13)
+- **YouTube:** [Narez](https://www.youtube.com/@narez-z7s)

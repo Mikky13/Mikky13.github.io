@@ -444,6 +444,10 @@ code {
   font-size: 12.5px;
 }
 
+.flow-note a {
+  color: var(--lime);
+}
+
 /* ---------- список ---------- */
 
 .checklist { display: grid; gap: 10px; }
@@ -648,6 +652,13 @@ code {
   left: 2px;
   color: var(--lime);
 }
+
+.note a {
+  color: var(--lime);
+  border-bottom: 1px solid rgba(198, 255, 61, 0.35);
+}
+
+.note a:hover { opacity: 0.75; }
 
 .note .small {
   margin-top: 12px;
